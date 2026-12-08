@@ -53,7 +53,7 @@ const fmtDate = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString
 
 let toastTimer = 0;
 function toast(html: string, ms = 6000) {
-  toastEl.innerHTML = `<div class="toast-inner"><span class="toast-msg">${html}</span><button class="ghost small" data-action="dismiss-toast" aria-label="Dismiss">✕</button></div>`;
+  toastEl.innerHTML = `<div class="toast-inner"><span class="toast-msg">${html}</span><button class="icon-btn" data-action="dismiss-toast" aria-label="Dismiss"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`;
   toastEl.classList.add('show');
   clearTimeout(toastTimer);
   if (ms) toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), ms);
@@ -195,23 +195,28 @@ function periodLabel(p: string) {
 
 function renderEmpty() {
   app.innerHTML = `
+  <section class="intro">
+    <h1>See where your money went.</h1>
+    <p class="lede">Drop in a bank statement to see income, spending, categories and subscriptions. It is read on this device and never uploaded.</p>
+  </section>
   <section class="hero">
     <div class="drop" id="drop">
+      <span class="drop-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 3v5h5M12 11v6m-3-3 3-3 3 3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       <p class="drop-title">Drop bank statements here</p>
-      <p id="drop-help" class="muted">CSV from any bank (Indian formats like 1,23,456.78 and Dr/Cr welcome) or PDF <span class="beta">beta</span>. Several files at once are merged and de-duplicated.</p>
+      <p id="drop-help" class="muted">CSV from any bank, or PDF <span class="beta">beta</span>. Indian formats like 1,23,456.78 and Dr/Cr work. Several files are merged and de-duplicated.</p>
       <div class="row center">
         <button class="primary" data-action="choose">Choose files</button><input type="file" id="file" accept=".csv,.txt,.tsv,.pdf,text/csv,application/pdf" multiple hidden aria-hidden="true">
-        <button class="secondary" data-action="sample">Try the sample</button>
+        <button class="ghost" data-action="sample">Try the sample</button>
       </div>
-      <p class="muted small">The sample is a fictional three-month statement. No real person or account.</p>
+      <p class="muted small">The sample is a fictional three-month statement.</p>
     </div>
     <div class="privacy card">
       <h2>Your statement never leaves this device</h2>
-      <ul>
-        <li>Files are parsed by JavaScript in this tab. There is no server to upload to, and the page's security policy blocks outside connections.</li>
-        <li>Nothing is stored unless you tick <em>Remember on this device</em>. Then transactions live in this browser's IndexedDB until you press <em>Forget everything</em>.</li>
-        <li>Column mappings and your category rules (headers and payee names, no amounts) are kept in localStorage so they apply next time.</li>
-        <li>No analytics, no cookies, no account. The code is open source.</li>
+      <ul class="checks">
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Read by this tab. There is no server, and the page blocks outside connections.</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Nothing is saved unless you tick <em>Remember on this device</em>. <em>Forget everything</em> clears it.</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Column mappings and category rules (no amounts) are kept so they apply next time.</span></li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="m5 12 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>No analytics, no cookies, no account. Open source.</span></li>
       </ul>
     </div>
   </section>`;
@@ -233,6 +238,8 @@ function sortRows(rows: CategorisedTransaction[]) {
 }
 
 const MAX_ROWS = 400;
+const ICON_PLUS = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICON_DOWNLOAD = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 4v11m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 /** Narrow viewBox on phones so chart text stays readable instead of being scaled down. */
 const chartWidth = () => (window.innerWidth < 600 ? 360 : 640);
 let lastChartWidth = chartWidth();
@@ -268,24 +275,30 @@ function renderDashboard() {
 
   app.innerHTML = `
   <section class="toolbar card" aria-label="Controls">
-    <label>Period
-      <select id="period">
-        <option value="all"${state.period === 'all' ? ' selected' : ''}>All time</option>
-        ${months.map((m) => `<option value="${m}"${state.period === m ? ' selected' : ''}>${monthLabel(m)}</option>`).join('')}
-      </select>
-    </label>
-    <label>Currency
-      <select id="currency">${['INR', 'USD', 'EUR', 'GBP'].map((c) => `<option${c === state.currency ? ' selected' : ''}>${c}</option>`).join('')}</select>
-    </label>
-    <button class="primary small" data-action="choose">Add files</button><input type="file" id="file" accept=".csv,.txt,.tsv,.pdf,text/csv,application/pdf" multiple hidden aria-hidden="true">
-    <button class="secondary small" data-action="export">Export categorised CSV</button>
-    <label class="check"><input type="checkbox" id="remember"${state.remember ? ' checked' : ''}> Remember on this device</label>
-    <button class="danger small" data-action="forget">Forget everything</button>
+    <div class="tb-group">
+      <label>Period
+        <select id="period">
+          <option value="all"${state.period === 'all' ? ' selected' : ''}>All time</option>
+          ${months.map((m) => `<option value="${m}"${state.period === m ? ' selected' : ''}>${monthLabel(m)}</option>`).join('')}
+        </select>
+      </label>
+      <label>Currency
+        <select id="currency">${['INR', 'USD', 'EUR', 'GBP'].map((c) => `<option${c === state.currency ? ' selected' : ''}>${c}</option>`).join('')}</select>
+      </label>
+    </div>
+    <div class="tb-group tb-actions">
+      <button class="ghost small" data-action="export">${ICON_DOWNLOAD}Export CSV</button>
+      <button class="primary small" data-action="choose">${ICON_PLUS}Add files</button><input type="file" id="file" accept=".csv,.txt,.tsv,.pdf,text/csv,application/pdf" multiple hidden aria-hidden="true">
+    </div>
+    <div class="tb-storage">
+      <label class="check switch"><input type="checkbox" id="remember"${state.remember ? ' checked' : ''}><span class="track" aria-hidden="true"></span> Remember on this device</label>
+      <button class="danger-link small" data-action="forget">Forget everything</button>
+    </div>
   </section>
   <p class="muted small sources">${all.length} transactions, ${first ? fmtDate(first) : ''} to ${last ? fmtDate(last) : ''} · from ${state.files.map((f) => `${esc(f.name)}${f.kind === 'pdf' ? ' <span class="beta">beta</span>' : ''}`).join(', ')}${state.remember ? ' · saved in this browser' : ' · not saved; closing the tab clears it'}</p>
 
   <section aria-labelledby="ov-h">
-    <h2 id="ov-h" class="section-title">Overview · <span id="period-label">${esc(periodLabel(state.period))}</span></h2>
+    <h2 id="ov-h" class="section-title">Overview <span class="muted">·</span> <span id="period-label">${esc(periodLabel(state.period))}</span></h2>
     <div class="tiles">
       <div class="tile"><span class="tile-label">Income</span><span class="tile-value" data-stat="income">${fmt(s.income)}</span></div>
       <div class="tile"><span class="tile-label">Spend</span><span class="tile-value" data-stat="spend">${fmt(s.spend)}</span></div>
