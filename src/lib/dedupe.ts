@@ -1,7 +1,7 @@
 import type { Transaction } from './types';
 
 export function dedupeKey(t: Pick<Transaction, 'date' | 'amount' | 'description'>): string {
-  return `${t.date}|${t.amount.toFixed(2)}|${t.description.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`;
+  return `${t.date}|${t.amount.toFixed(2)}|${t.description.normalize('NFC').toLowerCase().normalize('NFC').replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()}`;
 }
 
 /**
