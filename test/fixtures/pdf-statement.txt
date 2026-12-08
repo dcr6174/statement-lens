@@ -1,0 +1,20 @@
+FICTIONAL SAMPLE BANK LTD   Statement of Account   (fictional test fixture, not a real account)
+Account No :   XXXXXXXX0000   Branch :   Sample Branch
+Statement Period :   01/10/2026 To 31/10/2026
+Date   Narration   Chq./Ref.No.   Value Dt   Withdrawal Amt.   Deposit Amt.   Closing Balance
+Opening Balance   45,210.50
+01/10/26   NEFT CR-ACME TECHNOLOGIES PVT LTD-SALARY OCT   N274260012345   01/10/26   1,25,000.00   1,70,210.50
+02/10/26   UPI-SWIGGY-swiggy@axisbank-412345678901   0000412345678901   02/10/26   456.00   1,69,754.50
+   -ORDER 88123
+03/10/26   POS 416021XXXXXX4821 NETFLIX.COM   0000327612   03/10/26   649.00   1,69,105.50
+05/10/26   ACH D- BAJAJ FINANCE LTD-EMI 4402198   0000000000   05/10/26   12,450.00   1,56,655.50
+09/10/26   AMAZON PAY INDIA REFUND ORDER 404-1182   0000981234   09/10/26   1,299.00   1,57,954.50
+Page 1 of 2
+FICTIONAL SAMPLE BANK LTD   Statement of Account
+Date   Narration   Chq./Ref.No.   Value Dt   Withdrawal Amt.   Deposit Amt.   Closing Balance
+12/10/26   BILLPAY BESCOM ELECTRICITY 7731002   0000771234   12/10/26   2,104.30   1,55,850.20
+20/10/26   IMPS-TO SELF-ICICI BANK XX4567   629312345678   20/10/26   15,000.00   1,40,850.20
+31/10/26   INT.PD 01-07-2026 TO 30-09-2026   0000000000   31/10/26   312.40   1,41,162.60
+Closing Balance   1,41,162.60
+Page 2 of 2
+This is a computer generated statement and does not require a signature.
