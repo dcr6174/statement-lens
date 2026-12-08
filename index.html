@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Statement Lens: see where the money went</title>
+  <meta name="description" content="Drop a bank statement (CSV or PDF) and see income, spend, categories and subscriptions. Runs entirely in your browser; nothing is uploaded." />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%23257de0' stroke-width='4'/%3E%3Cpath d='M21 21l7 7' stroke='%23257de0' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="site">
+    <div class="wrap head">
+      <div>
+        <h1>Statement Lens</h1>
+        <p class="tag">See where the money went, without uploading your bank statement.</p>
+      </div>
+      <p class="privacy-pill" role="note"><strong>Private by design:</strong> files are read in this tab. Nothing is uploaded.</p>
+    </div>
+  </header>
+  <main id="app" class="wrap"></main>
+  <div id="tooltip" role="tooltip" hidden></div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="mapping" aria-labelledby="mapping-title"></dialog>
+  <footer class="wrap foot">
+    <p>Open source (MIT). No server, no account, no analytics, no cookies. <a href="https://github.com/dcr6174/statement-lens">Source on GitHub</a>.</p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

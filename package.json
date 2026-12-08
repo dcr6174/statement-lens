@@ -1,0 +1,24 @@
+{
+  "name": "statement-lens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "See where your money went without uploading your bank statement. CSV and PDF statements are parsed, categorised and charted entirely in your browser.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "check": "npm run build && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^5.9.3",
+    "vite": "^5.4.21",
+    "vitest": "^2.1.9"
+  },
+  "dependencies": {
+    "pdfjs-dist": "^4.10.38"
+  }
+}
