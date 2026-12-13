@@ -81,12 +81,12 @@ export function parseAmount(input: string | undefined | null): number | null {
     if (/^d/i.test(suffix[1])) sign = -1;
     s = s.slice(0, suffix.index).trim();
   }
-  if (/^\(.*\)$/.test(s)) { sign = -sign; s = s.slice(1, -1).trim(); }
+  if (/^\(.*\)$/.test(s)) { sign = -1; s = s.slice(1, -1).trim(); }
   s = s.replace(/^(₹|rs\.?|inr|\$|€|£|usd|eur|gbp)\s*/i, '');
-  if (s.startsWith('-')) { sign = -sign; s = s.slice(1).trim(); }
+  if (s.startsWith('-')) { sign = -1; s = s.slice(1).trim(); }
   else if (s.startsWith('+')) s = s.slice(1).trim();
   s = s.replace(/^(₹|rs\.?|inr|\$|€|£)\s*/i, '');
-  if (s.endsWith('-')) { sign = -sign; s = s.slice(0, -1).trim(); }
+  if (s.endsWith('-')) { sign = -1; s = s.slice(0, -1).trim(); }
   // Thousands separators: Indian (1,23,456.78) or Western (123,456.78); spaces too.
   if (!/^\d{1,3}([, ]\d{2,3})*(\.\d+)?$|^\d+(\.\d+)?$|^\.\d+$/.test(s)) return null;
   const n = Number(s.replace(/[, ]/g, ''));

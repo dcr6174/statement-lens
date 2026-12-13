@@ -77,3 +77,10 @@ describe('amounts', () => {
     expect(parseAmount('12a')).toBeNull();
   });
 });
+
+it('keeps debits negative when the bank supplies two debit markers', () => {
+  expect(parseAmount('-₹ 125.50 Dr')).toBe(-125.5);
+  expect(parseAmount('(250) DEBIT')).toBe(-250);
+  expect(parseAmount('125.50- Dr')).toBe(-125.5);
+  expect(parseAmount('125.50 CR')).toBe(125.5);
+});

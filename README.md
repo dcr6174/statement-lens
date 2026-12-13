@@ -1,6 +1,8 @@
 # Statement Lens
 
-**See where the money went, without uploading your bank statement.**
+See spending by merchant and category using a statement on your device. Start with **Try the sample**, check the column mapping and accept the import. Compare the income and spending cards, then change a merchant’s category. Total spending should stay the same.
+
+Use a signed amount column or separate debit and credit columns. A negative sign and a debit suffix together still identify one debit. For example, `-₹ 125.50 Dr` counts as 125.50 spent.
 
 Drop in a bank statement (CSV, or PDF in beta) and Statement Lens shows your income, spending, savings rate, spend by category, a monthly trend, top merchants and the subscriptions and EMIs that quietly repeat every month.
 
@@ -34,10 +36,12 @@ Charts are hand-made SVG. Every bar has a text label and a tooltip, each chart h
 
 ## Develop
 
+Use Node.js 22 and npm. From the project root, run the following commands.
+
 ```bash
-npm install
+npm ci
 npm run dev      # local server
-npm test         # 40 unit tests: CSV sniffing, dates, amounts, mapping, dedupe,
+npm test         # unit tests covering CSV sniffing, dates, amounts, mapping, dedupe,
                  # categorisation precedence, recurring detection, aggregation, PDF text parser
 npm run build    # static site in dist/
 ```
