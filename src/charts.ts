@@ -7,7 +7,7 @@ type Fmt = (n: number) => string;
 
 function monthLabel(m: string): string {
   const [y, mo] = m.split('-').map(Number);
-  return new Date(Date.UTC(y, mo - 1, 1)).toLocaleString('en-IN', { month: 'short', year: '2-digit', timeZone: 'UTC' });
+  return new Date(Date.UTC(y, mo - 1, 1)).toLocaleString('en-IN', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 }
 export { monthLabel };
 
